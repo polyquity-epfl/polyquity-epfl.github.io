@@ -29,13 +29,54 @@
   }
 }
 
+// no event announced: banner with the next steps (home page and agenda)
 .events-empty {
-  margin: 0 0 2rem;
-  padding: 1.2rem 1.4rem;
+  margin: 0 0 2.5rem;
+  padding: 2rem clamp(1.2rem, 4vw, 2.5rem);
 
-  border: $theme-border-size dashed $theme-accent;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.2rem 1.8rem;
+
+  border: $theme-border;
   border-radius: $theme-radius;
-  background: $theme-soft-light;
+  background: #f0dcf7;
+  @include theme-shadow($theme-accent);
+
+  > .icon {
+    width: 4.5rem;
+    height: 4.5rem;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 2rem;
+    color: $theme-accent;
+
+    border: $theme-border;
+    border-radius: 50%;
+    background: $theme-paper;
+  }
+
+  h3 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// heading between the banner and the latest events on the home page
+.events-recent {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 800;
 }
 
 .event-card {
@@ -163,12 +204,12 @@
 }
 
 .events-empty {
-  > p {
+  p {
     margin: 0;
   }
 
   .ctas {
-    margin-top: 1rem;
+    margin-top: 1.2rem;
 
     display: flex;
     flex-flow: row wrap;
