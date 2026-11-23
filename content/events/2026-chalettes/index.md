@@ -1,15 +1,15 @@
 +++
-title = "Chalettes de l'avent"
+title = "Chalettes de l'Avent"
 date = 2026-12-04
 
 [extra]
-location = "entre CE & CM"
+location = "Entre CE & CM"
 image = "poster.jpeg"
 start_time = 12:00:00
 end = 14:00:00
 +++
 
-Parlez de féminisme tout en mangeant des crèpes, quoi de mieux!
+Parlez de féminisme tout en mangeant des crêpes, quoi de mieux!
 
 <!-- more -->
 

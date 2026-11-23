@@ -12,7 +12,7 @@ Création de pancartes pour la manifestation sur la lutte contre les violences �
 
 <!-- more -->
 
-En collaboration avec Artepoly.
+En collaboration avec [ArtePoly](https://artepoly.agepoly.ch/).
 
 Le matériel artistique ainsi que des ravitaillements seront offerts :)
 
