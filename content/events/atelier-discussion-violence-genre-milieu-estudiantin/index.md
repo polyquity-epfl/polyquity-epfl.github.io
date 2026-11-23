@@ -1,5 +1,5 @@
 +++
-title = "Les violences de genre en milieu estudiantin: atelier discussion avec Giorgia Magni."
+title = "Les violences de genre en milieu estudiantin: atelier discussion avec Giorgia Magni"
 date = 2026-11-26
 
 [extra]
@@ -14,10 +14,10 @@ Quels outils peut-on créer ou mettre en place?
 
 <!-- more -->
 
-Pour cette conférence participative, nous aurons la chance de recevoir Giorgia Magni, docteure à l'Unige,
+Pour cette conférence participative, nous aurons la chance de recevoir Giorgia Magni, docteure à l'UNIGE,
 qui nous parlera de son travail sur les violences de genre dans le milieu universitaire.
 Nous discuterons du violentomètre, un outil qu'elle a développé dans sa recherche,
-et nous réfléchirons ensemble à d’autres moyens d‘agir.
+et nous réfléchirons ensemble à d’autres moyens d’agir.
 
 De la nourriture et des boissons seront offertes 🌻
 
