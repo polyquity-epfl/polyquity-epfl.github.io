@@ -42,11 +42,8 @@
         {% endfor %}
       </div>
     {% else %}
-      <p class="events-empty">
-        Pas d'événement annoncé pour l'instant.
-        Suivez-nous sur <a href="https://www.instagram.com/polyquity">Instagram</a>
-        pour ne rien manquer. En attendant, voici nos derniers événements.
-      </p>
+      {{ <events_empty /> }}
+      <h3 class="events-recent">Nos derniers événements</h3>
       <div class="events">
         {% for event in events.pages %}
           {% if loop.index > 3 %}

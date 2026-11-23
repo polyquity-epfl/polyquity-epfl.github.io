@@ -25,16 +25,7 @@
       {% endfor %}
     </div>
   {% else %}
-    {% set association = get_page(path="association/index.md", lang=lang) %}
-    <div class="events-empty">
-      <p>Pas d'événement annoncé pour l'instant. Les prochains sont publiés ici et sur Instagram.</p>
-      <p class="ctas">
-        <a class="btn primary" href="https://www.instagram.com/polyquity">
-          <i class="fa-brands fa-instagram"></i> Suivre sur Instagram
-        </a>
-        <a class="btn" href="{{ association.permalink }}">Nous rejoindre pour en organiser</a>
-      </p>
-    </div>
+    {{ <events_empty /> }}
   {% endif %}
   {# past events, grouped by EPFL semester: spring = February–August, autumn = September–January #}
   {% set_global semesters = "" %}
