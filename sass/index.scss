@@ -13,15 +13,29 @@
     justify-self: center;
   }
 
-  // the association summary is the hero statement
-  .statement p {
+  h1 {
     margin: 0;
 
-    font-size: clamp(1.9rem, 4.5vw, 3.4rem);
+    font-size: clamp(2.2rem, 5vw, 4rem);
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: -0.03em;
     word-spacing: normal; // reading-text spacing is for body copy only
+
+    // key words get a lilac highlighter stroke behind their lower half
+    em {
+      font-style: normal;
+      padding: 0 0.08em;
+      background: linear-gradient(transparent 58%, #e6b8f5 58%, #e6b8f5 92%, transparent 92%);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+  }
+
+  .lead {
+    max-width: 34em;
+    margin: 1.2rem 0 0;
+    font-size: 1.15rem;
   }
 
   .ctas {
