@@ -12,7 +12,7 @@ et différentes thématiques gynécologiques.
 
 <!-- more -->
 
-Venez déconstruire les tabous autours de ces sujets avec nous
+Venez déconstruire les tabous autour de ces sujets avec nous
 grâce à des jeux, ateliers et posters éducatifs.
 
 ### Programme
@@ -31,7 +31,7 @@ Tous les jours à midi: stand d'information, simulateur de douleurs menstruelles
   get_url(path="@/events/distribution-protections-hygieniques/index.md")
 }})
 
-[Vendredi soir: atelier booty therapy]({{
+[Vendredi soir: atelier Booty Therapy]({{
   get_url(path="@/events/atelier-booty-therapy/index.md")
 }})
 

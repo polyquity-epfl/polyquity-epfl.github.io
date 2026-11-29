@@ -82,6 +82,11 @@ Very few line of introduction.
 The rest of the page.
 ```
 
+"location" is shown with a link to the [EPFL map](https://plan.epfl.ch):
+room numbers ("CM 1105", "CO2", …) are found automatically.
+for other places, add them to [data/places.toml](./data/places.toml),
+either with their EPFL map id or, outside the campus, a Google Maps search.
+
 note that "date", "start_time" & "end" are written, without quotes, in the
 [ISO datetime](https://en.wikipedia.org/wiki/ISO_8601) format.
 
@@ -95,6 +100,13 @@ and write its filename in the "image" metadata field.
 some sections are composed of a single page
 
 - [paye-ton-epfl](./content/paye-ton-epfl.md) to describe the project and offer resources
+- [ressources-victimes](./content/ressources-victimes.md) for helpful links and way to contact
+  (no longer active, see below)
+
+a page can be marked as no longer active by adding `inactive = true`
+under its `[extra]` block: it then shows a "Ce service n'est plus actif." notice.
+pages linked from the menu or the home page have to be removed from
+[base.html](./templates/base.html) and [index.html](./templates/index.html) by hand.
 
 theses can be augmented by some links under the "extra.links" array.
 each link definition requires two key:

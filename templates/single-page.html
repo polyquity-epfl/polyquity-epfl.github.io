@@ -6,13 +6,33 @@
 
 {% block content %}
   <h2>{{ page.title }}</h2>
+  {% if page.extra.inactive | default(value=false) %}
+    <p class="inactive-notice">
+      <i class="fa-solid fa-circle-pause"></i>
+      Ce service n'est plus actif.
+    </p>
+  {% endif %}
   {{ page.content | safe }}
   {% if "links" in page.extra %}
-    <span class="links">
+    {# each link is labelled after its icon; the first one is the main action #}
+    <p class="links">
       {% for link in page.extra | get(key="links") %}
-        <a class="{{ link | get(key="fa-class") }}"
-           href="{{ link | get(key="url") }}"></a>
+        {% set icon = link | get(key="fa-class") %}
+        {% if "fa-pen-to-square" in icon %}
+          {% set label = "Témoigner" %}
+        {% elif "fa-youtube" in icon %}
+          {% set label = "YouTube" %}
+        {% elif "fa-instagram" in icon %}
+          {% set label = "Instagram" %}
+        {% else %}
+          {% set label = "" %}
+        {% endif %}
+        <a class="btn{% if loop.first %} primary{% endif %}"
+           href="{{ link | get(key="url") }}"
+           {% if not label %}aria-label="lien"{% endif %}>
+          <i class="{{ icon }}"></i> {{ label }}
+        </a>
       {% endfor %}
-    </span>
+    </p>
   {% endif %}
 {% endblock content %}

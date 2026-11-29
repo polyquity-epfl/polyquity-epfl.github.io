@@ -8,11 +8,11 @@ start_time = 18:00:00
 location = "CM 013"
 +++
 
-"Nullipares et alors? être sans enfants"
+"Nullipares et alors? Être sans enfants"
 
 <!-- more -->
 
-Arpentage (lecture et discussion) autour du livre d'une collectif feministe,
+Arpentage (lecture et discussion) autour du livre d'un collectif féministe,
 dirigé par Chloé Delaume
 
 {{ <include_image page path="poster.jpeg" /> }}

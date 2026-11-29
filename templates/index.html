@@ -2,29 +2,70 @@
 
 {% block head %}
   <link href="{{ get_url(path='events.css') }}" rel="stylesheet" />
+  <link href="{{ get_url(path='index.css') }}" rel="stylesheet" />
 {% endblock head %}
 
 {% block content %}
   {% set association = get_page(path="association/index.md", lang=lang) %}
-  {{ association.summary | safe }}
-  {% for page_path in ["paye-ton-epfl/index.md"] %}
-    {% set page = get_page(path=page_path) %}
-    <h2>
-      <a href="{{ page.permalink }}">{{ page.title }}</a>
-    </h2>
-    {{ page.summary | safe }}
-  {% endfor %}
   {% set events = get_section(path="events/_index.md", lang=lang) %}
-  <h2>
-    <a href="{{ events.permalink }}">{{ events.title }}</a>
-  </h2>
-  <div class="events">
-    {% for event in events.pages | reverse %}
-      {% set start = event.date | date(format="%s") | int %}
-      {% if start + (24*60*60) < now(timestamp=true) %}
-        {% continue %}
-      {% endif %}
-      {{ <event_card event /> }}
-    {% endfor %}
-  </div>
+  <section class="hero">
+    <div>
+      <h1>Un <em>féminisme</em> <em>intersectionnel</em> et inclusif sur le campus.</h1>
+      <p class="lead">Association de l'EPFL: conférences, projections, ateliers et soirées pour en parler ensemble.</p>
+      <div class="ctas">
+        <a class="btn primary" href="{{ association.permalink }}">Nous rejoindre</a>
+        <a class="btn" href="{{ events.permalink }}">Voir l'agenda</a>
+      </div>
+    </div>
+    <img src="{{ get_url(path='logo.png') }}" alt="logo PolyQuity" />
+  </section>
+  {# an event stays "upcoming" until a day after it starts, as on the agenda #}
+  {% set_global upcoming_count = 0 %}
+  {% for event in events.pages %}
+    {% set start = event.date | date(format="%s") | int %}
+    {% if start + (24*60*60) >= now(timestamp=true) %}
+      {% set_global upcoming_count = upcoming_count + 1 %}
+    {% endif %}
+  {% endfor %}
+  <section>
+    <div class="section-head">
+      <h2>À venir</h2>
+      <a href="{{ events.permalink }}">Tout l'agenda →</a>
+    </div>
+    {% if upcoming_count > 0 %}
+      <div class="events">
+        {% for event in events.pages | reverse %}
+          {% set start = event.date | date(format="%s") | int %}
+          {% if start + (24*60*60) < now(timestamp=true) %}
+            {% continue %}
+          {% endif %}
+          {{ <event_card event /> }}
+        {% endfor %}
+      </div>
+    {% else %}
+      {{ <events_empty /> }}
+      <h3 class="events-recent">Nos derniers événements</h3>
+      <div class="events">
+        {% for event in events.pages %}
+          {% if loop.index > 3 %}
+            {% break %}
+          {% endif %}
+          {{ <event_card event /> }}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+  <section class="pillars">
+    {% set page = get_page(path="paye-ton-epfl/index.md") %}
+    <a href="{{ page.permalink }}">
+      <i class="fa-solid fa-bullhorn"></i>
+      <h3>{{ page.title }}</h3>
+      {{ page.summary | safe }}
+    </a>
+    <a href="{{ association.permalink }}#prises-de-position">
+      <i class="fa-solid fa-scale-balanced"></i>
+      <h3>Prises de position</h3>
+      <p>Nos positions publiques sur la vie du campus et les décisions de l'EPFL.</p>
+    </a>
+  </section>
 {% endblock content %}

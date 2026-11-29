@@ -1,41 +1,389 @@
 @import "./_theme.scss";
 
 .events {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 2rem 1.5rem;
+  margin-bottom: 3rem;
+}
+
+// align cards in a row: posters and dates line up, the text (title, summary,
+// time + place) follows without gaps
+.events:not(.as-list) {
+  row-gap: 0;
+
+  > .event-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    margin-bottom: 2rem;
+
+    > .meta {
+      display: contents;
+    }
+
+    // time + place follow the text directly
+    > .meta > .body > .place {
+      padding-top: 0.4rem;
+    }
+  }
+}
+
+// phones: upcoming events side by side, swiped horizontally; the next poster
+// peeks in at the edge. A single event takes the full width.
+@media (max-width: 600px) {
+  .events:not(.past) {
+    grid-template-columns: none;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    column-gap: 1rem;
+
+    // bleed to the screen edges, keep the first card aligned with the text
+    margin-inline: calc(-1 * #{$theme-gutter});
+    padding: 0 $theme-gutter 0.4rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: $theme-gutter;
+    scrollbar-width: none;
+
+    > .event-card {
+      margin-bottom: 0;
+      scroll-snap-align: start;
+    }
+
+    &:has(> .event-card:only-child) {
+      grid-auto-columns: 100%;
+      overflow: visible;
+    }
+  }
+}
+
+// no event announced: banner with the next steps (home page and agenda)
+.events-empty {
+  margin: 0 0 2.5rem;
+  padding: 2rem clamp(1.2rem, 4vw, 2.5rem);
+
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.2rem 1.8rem;
+
+  border: $theme-border;
+  border-radius: $theme-radius;
+  background: #f0dcf7;
+  @include theme-shadow($theme-accent);
+
+  > .icon {
+    width: 4.5rem;
+    height: 4.5rem;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 2rem;
+    color: $theme-accent;
+
+    border: $theme-border;
+    border-radius: 50%;
+    background: $theme-paper;
+  }
+
+  h3 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// heading between the banner and the latest events on the home page
+.events-recent {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+
+  text-decoration: none;
+
+  > .poster {
+    aspect-ratio: 210 / 297; // most posters are A4; other images are cropped to fit
+    overflow: hidden;
+
+    border: $theme-border;
+    border-radius: $theme-radius;
+    background: $theme-soft;
+
+    transition: transform 0.15s, box-shadow 0.15s;
+
+    > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    // no poster: show the brush logo on the soft purple
+    &.placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      > img {
+        width: 55%;
+        height: auto;
+        opacity: 0.25;
+      }
+    }
+  }
+
+  &:hover {
+    color: inherit;
+
+    > .poster {
+      transform: translate(-3px, -3px);
+      box-shadow: 6px 6px 0 $theme-accent;
+    }
+
+    h3 {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  > .meta {
+    display: flex;
+    flex-direction: column;
+
+    > * {
+      margin: 0 0 0.25rem;
+    }
+  }
+
+  .date {
+    margin-top: 0.8rem;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: $theme-accent-dark;
+  }
+
+  // cards stay regular: long titles and summaries are cut,
+  // the full text is on the event page (and still read by screen readers)
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.2;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .place {
+    margin: 0;
+
+    display: flex;
+    flex-flow: row wrap;
+    gap: 0 0.9rem;
+  }
+
+  .summary:empty {
+    display: none;
+  }
+
+  .summary {
+    > p:first-child {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+    }
+
+    > :not(:first-child) {
+      display: none;
+    }
+  }
+
+  .body > h3 {
+    margin: 0 0 0.25rem;
+  }
+
+  .summary,
+  .place {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: $theme-muted;
+
+    > p {
+      margin: 0;
+    }
+  }
+}
+
+.events-empty {
+  p {
+    margin: 0;
+  }
+
+  .ctas {
+    margin-top: 1.2rem;
+
+    display: flex;
+    flex-flow: row wrap;
+    gap: 0.7rem;
+
+    letter-spacing: normal;
+    word-spacing: normal;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+// ----- past events: semester groups, grid/list toggle -----
+
+.past-head {
+  margin-top: 3rem;
+
   display: flex;
   flex-flow: row wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
 
-  gap: 1em;
+  h3 {
+    margin: 0;
+    font-size: 2rem;
+  }
+}
 
-  .event-card {
-    flex: 1;
+.layout-toggle {
+  display: flex;
+  overflow: hidden;
 
-    padding: unset;
-    text-decoration: unset;
+  border: $theme-border;
+  border-radius: $theme-radius-small;
 
-    >article {
-      height: 20rem;
-      min-width: 20em;
-      padding: 1rem;
+  > button {
+    padding: 0.45rem 0.9rem;
 
-      background-position: center;
-      background-size: cover;
-      background-color: $theme-dark;
+    font: inherit;
+    font-weight: 600;
+    color: $theme-ink;
 
-      >h3 {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        gap: 1rem;
+    border: none;
+    background: $theme-paper;
+    cursor: pointer;
 
-        >:last-child {
-          flex: 1 1;
-          text-align: right;
+    &[aria-pressed="true"] {
+      color: white;
+      background: $theme-ink;
+    }
+
+    + button {
+      border-left: $theme-border;
+    }
+  }
+}
+
+.semesters {
+  margin: 1.2rem 0 0;
+
+  display: flex;
+  flex-flow: row wrap;
+  gap: 0.5rem;
+
+  > a {
+    padding: 0.3rem 0.8rem;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    border: $theme-border;
+    border-radius: $theme-radius-small;
+
+    &:hover {
+      color: inherit;
+      background: $theme-soft;
+    }
+  }
+}
+
+.events.past {
+  > .semester {
+    grid-column: 1 / -1;
+    margin: 1.5rem 0 1.2rem;
+
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+
+    // don't hide under the sticky navbar when jumped to
+    scroll-margin-top: 6rem;
+  }
+
+  &.as-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    > .semester {
+      margin: 2rem 0 0.8rem;
+    }
+
+    > .semester + .event-card {
+      border-top: $theme-border;
+    }
+
+    > .event-card {
+      padding: 0.9rem 0;
+
+      flex-direction: row;
+      align-items: center;
+      gap: 1.2rem;
+
+      border-bottom: $theme-border;
+
+      > .poster {
+        flex: 0 0 4.5rem;
+      }
+
+      > .meta {
+        padding: 0;
+
+        > :last-child {
+          margin-bottom: 0;
         }
       }
 
-      >* {
-        background-color: $theme-dark;
-        padding: $theme-text-padding-size;
+      .date {
+        margin-top: 0;
+      }
+
+      &:hover {
+        background: $theme-soft-light;
+
+        > .poster {
+          transform: none;
+          box-shadow: none;
+        }
       }
     }
   }

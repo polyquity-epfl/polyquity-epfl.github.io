@@ -1,5 +1,5 @@
 +++
-title = "Atelier: Penser l'inclusivité en ville à partir de la cartographie"
+title = "Atelier: penser l'inclusivité en ville à partir de la cartographie"
 date = 2025-12-10
 
 [extra]
@@ -10,7 +10,7 @@ image = "poster.png"
 
 <!-- more -->
 
-Presenté par Chloé Montavon et Caroline Iorio du Laboratoire de Sociologie Urbaine et
+Présenté par Chloé Montavon et Caroline Iorio du Laboratoire de Sociologie Urbaine et
 suivi d'un apéro.
 
 Sur inscription via [ce formulaire](

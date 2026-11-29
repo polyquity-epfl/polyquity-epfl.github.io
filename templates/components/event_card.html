@@ -4,29 +4,76 @@
     {% set filename = event.extra | get(key="image") %}
     {% set path = event.path ~ filename %}
     {# ensure image exists #} {% set _ = get_image_metadata(path=path) %}
-    {% set image = get_url(path=path) %}
+    <div class="poster">
+      {% if ".svg" in filename %}
+        <img src="{{ get_url(path=path) }}" alt="" loading="lazy" />
+      {% else %}
+        {# posters are print-sized: serve A4 thumbnails, 2x for sharp screens #}
+        {% set small = resize_image(path=path, width=400, height=566, op="fill", format="webp", quality=80) %}
+        {% set large = resize_image(path=path, width=800, height=1131, op="fill", format="webp", quality=80) %}
+        <img src="{{ small.url }}"
+             srcset="{{ small.url }} 400w,
+                     {{ large.url }} 800w"
+             sizes="(max-width: 600px) 100vw,
+                    300px"
+             width="400"
+             height="566"
+             alt=""
+             loading="lazy"
+             decoding="async" />
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="poster placeholder">
+      <img src="{{ get_url(path='logo.png') }}" alt="" />
+    </div>
   {% endif %}
-  {# djlint:off H021 #}
-  <article {% if image %}style="background-image: url({{ image }})"{% endif %}>
-    {# djlint:on #}
-    <h3>
-      {{ event.title }}
-      <span>
-        <time datetime="{{ event.date | date(format="%F") }}">
-          {{ event.date | date(format="%d.%m.%y") | replace(from=" ", to="") }}
-        </time>
-        {% if "end" in event.extra %}
-          {% set end = event.extra | get(key="end") %}
-          {% if "-" in end %}
-            –
-            <time datetime="{{ end }}">
-              {{ end | date(format="%d.%m.%y") | replace(from=" ", to="") }}
-            </time>
-          {% endif %}
+  <div class="meta">
+    {% set_global range_end = "" %}
+    {% if "end" in event.extra %}
+      {% set end = event.extra | get(key="end") %}
+      {% if "-" in end %}
+        {% set_global range_end = end %}
+      {% endif %}
+    {% endif %}
+    {# the day on its own line: "Vendredi 8 mai", "Du 4 au 8 mai";
+       the year is given by the surrounding section (semester, upcoming) #}
+    <p class="date">
+      {% if range_end %}
+        {% if event.date | date(format="%Y") != range_end | date(format="%Y") %}
+          {% set start_format = "d MMM y" %}
+          {% set end_format = "d MMM y" %}
+        {% elif event.date | date(format="%m") != range_end | date(format="%m") %}
+          {% set start_format = "d MMMM" %}
+          {% set end_format = "d MMMM" %}
+        {% else %}
+          {% set start_format = "d" %}
+          {% set end_format = "d MMMM" %}
         {% endif %}
-      </span>
-    </h3>
-    {{ event.summary | safe }}
-  </article>
+        Du
+        <time datetime="{{ event.date | date(format="%F") }}">{{ event.date | date(format=start_format, locale="fr") }}</time>
+        au
+        <time datetime="{{ range_end }}">{{ range_end | date(format=end_format, locale="fr") }}</time>
+      {% else %}
+        <time datetime="{{ event.date | date(format="%F") }}">
+          {{ event.date | date(format="EEEE d MMMM", locale="fr") | capitalize }}
+        </time>
+      {% endif %}
+    </p>
+    <div class="body">
+      <h3>{{ event.title }}</h3>
+      <div class="summary">{{ event.summary | safe }}</div>
+      {# time and place share the bottom line: "18:30 · CM 1105" #}
+      <p class="place">
+        {% if "start_time" in event.extra %}
+          {% set start_time = event.extra | get(key="start_time") %}
+          <span><i class="fa-regular fa-clock"></i> {{ (event.date ~ "T" ~ start_time) | date(format="%H:%M") }}</span>
+        {% endif %}
+        {% if "location" in event.extra %}
+          <span><i class="fa-solid fa-location-dot"></i> {{ event.extra | get(key="location") }}</span>
+        {% endif %}
+      </p>
+    </div>
+  </div>
 </a>
 {% endcomponent event_card %}

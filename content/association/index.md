@@ -13,7 +13,7 @@ Association de l'EPFL qui défend un féminisme intersectionnel et inclusif sur 
 Si vous voulez nous rejoindre,
 remplissez [notre formulaire d'inscription](https://forms.gle/eYytQ9Fd7FKJgLSv5).
 
-### Prises de positions
+### Prises de position
 
 #### [Palantir à ForumEPFL](./2026-palantir-forumepfl.pdf)
 
@@ -32,9 +32,15 @@ mis en place pour les prochaines éditions.
 * [LEX 8.3.1](./2026-lex-association_8.3.1.pdf)
 * [Arbre de décisions](./2026-lex-association_arbre.pdf)
 
-#### [LEX sur le harcelement](./2025-lex-harcelement.pdf)
+#### [LEX sur le harcèlement](./2025-lex-harcelement.pdf)
 
 #### [Vivapoly 2025](./vivapoly-2025-convergence.pdf)
 
 Une [prise de position individuelle](./vivapoly-2025-anonyme.pdf) nous a aussi été transmise, nous la relayons ici.
 
+### Projets passés
+
+#### [Ressources victimes](@/ressources-victimes.md)
+
+Pôle d'écoute et d'orientation pour les personnes victimes
+de discrimination, harcèlement ou violence. Ce service n'est plus actif.
