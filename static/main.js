@@ -1,8 +1,24 @@
-document.getElementById("navbar-toggle").addEventListener("click", function () {
-  const isExpanded =
-    this.getAttribute("aria-expanded") === "true" ? true : false;
-  this.setAttribute("aria-expanded", (!isExpanded).toString());
-});
+// phone menu: the button shows ☰ when closed and ✕ when open
+(function () {
+  const toggle = document.getElementById("navbar-toggle");
+
+  function setOpen(open) {
+    toggle.setAttribute("aria-expanded", open.toString());
+    toggle.setAttribute("aria-label", open ? "fermer le menu" : "ouvrir le menu");
+    toggle.classList.toggle("fa-bars", !open);
+    toggle.classList.toggle("fa-xmark", open);
+  }
+
+  toggle.addEventListener("click", function () {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+})();
 
 // past events: poster grid or list, remembered per visitor
 (function () {

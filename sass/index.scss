@@ -52,9 +52,9 @@
     grid-template-columns: 1fr;
     padding-top: 0;
 
+    // the logo is already in the navbar: the headline opens the page
     > img {
-      order: -1;
-      width: 10rem;
+      display: none;
     }
   }
 }
