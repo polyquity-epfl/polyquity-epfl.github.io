@@ -21,7 +21,9 @@ document.getElementById("navbar-toggle").addEventListener("click", function () {
   try {
     saved = localStorage.getItem("events-layout");
   } catch (e) {}
-  apply(saved === "list" ? "list" : "grid");
+  // without a saved choice: list on phones (posters would be one per screen), grid elsewhere
+  const phone = window.matchMedia("(max-width: 600px)").matches;
+  apply(saved || (phone ? "list" : "grid"));
   toggle.hidden = false;
 
   toggle.addEventListener("click", function (event) {
