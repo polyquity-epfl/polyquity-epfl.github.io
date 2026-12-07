@@ -100,8 +100,6 @@ and write its filename in the "image" metadata field.
 some sections are composed of a single page
 
 - [paye-ton-epfl](./content/paye-ton-epfl.md) to describe the project and offer resources
-- [ressources-victimes](./content/ressources-victimes.md) for helpful links and way to contact
-  (no longer active, see below)
 
 a page can be marked as no longer active by adding `inactive = true`
 under its `[extra]` block: it then shows a "Ce service n'est plus actif." notice.
