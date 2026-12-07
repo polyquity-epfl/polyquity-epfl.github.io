@@ -112,13 +112,12 @@ img {
   }
 
   &.primary {
-    color: white;
-    background: $theme-accent;
-    border-color: $theme-accent;
+    color: $theme-ink;
+    background: $theme-highlight;
     @include theme-shadow;
 
     &:hover {
-      color: white;
+      color: $theme-ink;
       box-shadow: ($theme-shadow-size + 2px) ($theme-shadow-size + 2px) 0 $theme-ink;
     }
   }
