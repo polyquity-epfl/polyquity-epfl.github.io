@@ -26,7 +26,7 @@
     em {
       font-style: normal;
       padding: 0 0.08em;
-      background: linear-gradient(transparent 58%, #e6b8f5 58%, #e6b8f5 92%, transparent 92%);
+      background: linear-gradient(transparent 58%, $theme-highlight 58%, $theme-highlight 92%, transparent 92%);
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
     }
