@@ -40,7 +40,7 @@ Une [prise de position individuelle](./vivapoly-2025-anonyme.pdf) nous a aussi �
 
 ### Projets passés
 
-#### [Ressources victimes](@/ressources-victimes.md)
+#### Ressources victimes
 
 Pôle d'écoute et d'orientation pour les personnes victimes
 de discrimination, harcèlement ou violence. Ce service n'est plus actif.
