@@ -6,7 +6,7 @@ date = 2026-05-08
 image = "poster.jpeg"
 start_time = 18:30:00
 end = 21:00:00
-location = "CM 1105"
+location = "CM 1 105"
 +++
 
 Adelphité, ambiance on fire et lâcher-prise total!

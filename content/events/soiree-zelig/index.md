@@ -3,7 +3,7 @@ title = "Soirée féministe"
 date = 2026-04-17
 
 [extra]
-location = "Zélig"
+location = "Zelig"
 image = "poster.jpeg"
 start_time = 19:00:00
 end = 23:30:00

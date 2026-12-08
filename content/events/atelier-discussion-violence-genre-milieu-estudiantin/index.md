@@ -4,7 +4,7 @@ date = 2026-11-26
 
 [extra]
 start_time = 18:00:00
-location = "CM1 100"
+location = "CM 1 100"
 image = "poster.jpeg"
 +++
 
