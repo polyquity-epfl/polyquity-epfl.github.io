@@ -5,7 +5,7 @@ date = 2026-05-06
 [extra]
 image = "poster.jpeg"
 start_time = 18:00:00
-location = "CM 013"
+location = "CM 0 13"
 +++
 
 "Nullipares et alors? Être sans enfants"

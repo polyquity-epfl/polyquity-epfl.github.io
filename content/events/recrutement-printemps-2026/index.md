@@ -3,7 +3,7 @@ title = "Recrutement"
 date = 2026-02-26
 
 [extra]
-location = "CM 012"
+location = "CM 0 12"
 start_time = 17:30:00
 image = "poster.jpeg"
 +++

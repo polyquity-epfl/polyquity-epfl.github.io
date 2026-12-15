@@ -1,5 +1,5 @@
 +++
-title = "Chalettes de l'Avent"
+title = "Chalettes de l'avent"
 date = 2026-12-04
 
 [extra]

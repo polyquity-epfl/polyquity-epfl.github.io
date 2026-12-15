@@ -7,7 +7,7 @@
   flex-flow: row wrap;
   gap: 0.6rem;
 
-  > span {
+  >span {
     padding: 0.35rem 0.8rem;
 
     font-weight: 700;
@@ -17,7 +17,7 @@
     background: $theme-soft;
   }
 
-  > span:first-child {
+  >span:first-child {
     color: white;
     background: $theme-accent;
     border-color: $theme-accent;
@@ -28,7 +28,6 @@
   }
 }
 
-// where the event happens, with a link to the map
 .where {
   max-width: 42rem;
   margin: -0.5rem 0 2rem;
@@ -43,28 +42,19 @@
   border-radius: $theme-radius;
   @include theme-shadow($theme-accent);
 
-  > i {
+  >i {
     font-size: 1.8rem;
     color: $theme-accent;
   }
 
-  > p {
+  >p {
     flex: 1;
-    min-width: 12rem;
     margin: 0;
-
-    b {
-      display: block;
-      font-size: 1.2rem;
-    }
-
-    span {
-      color: $theme-muted;
-      font-size: 0.95rem;
-    }
+    font-weight: bold;
+    font-size: 1.2rem;
   }
 
-  > .btn {
+  >.btn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
