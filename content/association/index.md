@@ -42,4 +42,4 @@ Une [prise de position individuelle](./vivapoly-2025-anonyme.pdf) nous a aussi �
 
 Pôle d'écoute et d'orientation pour les personnes victimes
 de discrimination, harcèlement et/ou violence.
-Il n'est malheureusement pas actif ce semestre
+Il n'est malheureusement pas actif ce semestre.
