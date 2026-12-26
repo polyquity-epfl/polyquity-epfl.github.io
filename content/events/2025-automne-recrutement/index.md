@@ -3,7 +3,7 @@ title = "Recrutement"
 date = 2025-09-17
 
 [extra]
-location = "AAC 120"
+location = "AAC 1 20"
 image = "header.jpeg"
 start_time = 18:30:00
 +++

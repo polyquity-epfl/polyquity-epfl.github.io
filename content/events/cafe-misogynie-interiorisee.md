@@ -3,7 +3,7 @@ title = "Café discussion: misogynie intériorisée"
 date = 2024-11-15
 
 [extra]
-location = "CM1 221"
+location = "CM 1 221"
 start_time = 09:15:00
 +++
 

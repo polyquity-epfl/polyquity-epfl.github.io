@@ -1,5 +1,5 @@
 +++
-title = "Workshop-discussion: \"Peut-on s’approprier le langage de certaines communautés? Exemples dans l'univers drag\""
+title = "Workshop-discussion: \"Peut-on s'approprier le langage de certaines communautés? Exemples dans l'univers drag\""
 date = 2025-04-09
 
 [extra]

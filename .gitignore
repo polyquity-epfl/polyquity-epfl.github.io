@@ -3,5 +3,6 @@
 /sass/fontawesome/
 /static/fontawesome/
 
-# zola image cache, regenerated on build
+/static/lexend/
+
 /static/processed_images/

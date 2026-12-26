@@ -9,7 +9,7 @@ end = 19:00:00
 +++
 
 Une introduction sur les mécanismes de domination sociale:
-focus sur l’adultisme, le régime de genre et le classisme. 
+focus sur l'adultisme, le régime de genre et le classisme.
 
 <!-- more -->
 

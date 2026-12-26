@@ -19,3 +19,15 @@ $(FONT_AWESOME_FILES) &:
 		'fontawesome-free-${FONT_AWESOME_VERSION}-web/webfonts/*' \
 		-d static/fontawesome/webfonts
 	rm fontawesome.zip
+
+.PHONY: lexend
+all: lexend
+static/lexend/:; mkdir $@
+lexend: static/lexend/latin.woff2
+static/lexend/latin.woff2: | static/lexend/
+	curl --follow https://fonts.gstatic.com/s/lexend/v26/wlpwgwvFAVdoq2_v-6QU.woff2 \
+		> $@
+lexend: static/lexend/latin-ext.woff2
+static/lexend/latin-ext.woff2: | static/lexend/
+	curl --follow https://fonts.gstatic.com/s/lexend/v26/wlpwgwvFAVdoq2_v9aQU4Wc.woff2 \
+		> $@

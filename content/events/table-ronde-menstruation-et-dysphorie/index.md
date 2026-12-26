@@ -4,7 +4,7 @@ date = 2025-05-20
 
 [extra]
 start_time = 17:30:00
-location = "CO2"
+location = "CO 2"
 image = "poster.jpeg"
 +++
 
