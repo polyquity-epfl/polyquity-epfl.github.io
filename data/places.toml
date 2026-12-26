@@ -1,9 +1,22 @@
-"Devant le CO" = { epfl = "ESPLANADE" }
+"AAC 1 20" = { epfl = "AAC 1 20" }
+"CE 1 5" = { epfl = "CE 1 5" }
+"CM 0 12" = { epfl = "CM 0 12" }
+"CM 0 13" = { epfl = "CM 0 13" }
+"CM 1 100" = { epfl = "CM 1 100" }
+"CM 1 104" = { epfl = "CM 1 104" }
+"CM 1 105" = { epfl = "CM 1 105" }
+"CM 1 221" = { epfl = "CM 1 221" }
+"CO 010" = { epfl = "CO 010" }
+"CO 121" = { epfl = "CO 121" }
+"CO 123" = { epfl = "CO 123" }
+"CO 2" = { epfl = "CO 2" }
 "Devant SG" = { epfl = "SG" }
+"Devant le CO" = { epfl = "ESPLANADE" }
 "Entre CE & CM" = { epfl = "CE 0 811" }
-"Esplanade" = { epfl = "ESPLANADE" }
 "Esplanade de Montbenon, Lausanne" = { osm = "way/44387253" }
+"Esplanade" = { epfl = "ESPLANADE" }
 "Polydôme" = { epfl = "PO 094.0" }
 Satellite = { epfl = "CM 2 420" }
+"SV 1717" = { epfl = "SV 1717" }
 "Terrasse Satellite" = { epfl = "CM 2 420" }
 "Zelig" = { osm = "node/431595317" }

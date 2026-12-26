@@ -1,5 +1,5 @@
 {% component event_location(location: string) %}
-{% set place = load_data(path="data/places.toml") | get(key=location, default={"epfl": location}) %}
+{% set place = load_data(path="data/places.toml") | get(key=location) %}
 {% if "epfl" in place %}
   {% set map_url = "https://plan.epfl.ch/?room=" ~ place.epfl %}
 {% elif "osm" in place %}
